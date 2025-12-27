@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="stylesheet" href="{% static 'css/sample.css' %}">
+
+    <style>
+        body {
+            background-image: url("{% static 'images/image1.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 14px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar a {
+            color: #fff;
+            padding: 14px 25px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #f1c40f;
+            color: #000;
+            border-radius: 8px;
+        }
+
+        .container {
+            text-align: center;
+            margin-top: 100px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .container h1 {
+            color: #2c3e50;
+            font-size: 48px;
+        }
+
+        .container h2 {
+            color: #8e44ad;
+        }
+
+        marquee {
+            color: #e74c3c;
+            font-size: 32px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+        {% comment %} <a href="{% url 'home' %}">Chatroom</a> {% endcomment %}
+    </div>
+
+    <div class="container">
+        <marquee>Welcome to the Home Page</marquee>
+        <h2>This is my chatbot</h2>
+    </div>
+
+</body>
+</html>

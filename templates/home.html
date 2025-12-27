@@ -1,0 +1,125 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chatroom</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url("{% static 'images/image2.jpg' %}");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      position: fixed;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 24px;
+      display: block;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .navbar a:hover {
+      background-color: #f1c40f;
+      color: black;
+      border-radius: 8px;
+    }
+
+    /* ===== FORM CONTAINER ===== */
+    .main-content {
+      margin: 100px auto 0;
+      max-width: 500px;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      background-color: #28a745;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <div class="navbar">
+    <a href="{% url 'logout' %}">Logout</a>
+    <a href="{% url 'register' %}">Register</a>
+    <a href="{% url 'login' %}">Login</a>
+  </div>
+
+  {% block content %}
+  <div class="main-content">
+    <h2>Welcome to Chatroom</h2>
+
+    <form id="post-form" method="POST" action="checkview">
+      {% csrf_token %}
+      <label for="room_name">Room Name:</label>
+      <input type="text" name="room_name" id="room_name" placeholder="Enter room name">
+
+      <label for="username">Username:</label>
+      <input type="text" name="username" id="username" placeholder="Enter your username">
+
+      <input type="submit" value="Enter Room">
+    </form>
+  </div>
+  {% endblock %}
+
+</body>
+</html>
+
